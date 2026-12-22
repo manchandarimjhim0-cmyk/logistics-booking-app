@@ -1,66 +1,95 @@
-import { ArrowUpRight } from 'lucide-react';
+
+import { ArrowUpRight, LogIn, UserPlus } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 
 const NAV_LINKS = [
+  { label: 'Home', href: '#top' },
   { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Fleet & Routes', href: '#fleet-coverage' },
+  { label: 'Features', href: '#capabilities' },
+  { label: 'About Us', href: '#fleet-coverage' },
+  { label: 'Contact', href: '#contact' },
 ];
 
-export default function Header() {
+export default function Header({ onAuthClick }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07182f]/95 text-white shadow-lg shadow-black/10 backdrop-blur-xl">
+      <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+
+        {/* Logo */}
         <a
           href="#top"
-          className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-lg"
+          className="flex shrink-0 items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 shadow-sm">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 shadow-lg shadow-orange-500/20">
             <svg
-              className="h-6 w-6"
+              className="h-7 w-7"
               viewBox="0 0 36 36"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
-              <rect x="4" y="10" width="17" height="13" rx="2.5" fill="#F97316" />
+              <rect x="4" y="10" width="17" height="13" rx="2.5" fill="white" />
               <path
                 d="M21 14H26.5C27.4 14 28.2 14.4 28.7 15.1L31.4 18.7C31.8 19.2 32 19.8 32 20.5V23H21V14Z"
-                fill="#F8FAFC"
+                fill="#07182f"
               />
-              <circle cx="10.5" cy="25" r="2.75" fill="#F8FAFC" />
-              <circle cx="26.5" cy="25" r="2.75" fill="#F8FAFC" />
+              <circle cx="10.5" cy="25" r="2.75" fill="white" />
+              <circle cx="26.5" cy="25" r="2.75" fill="white" />
             </svg>
           </span>
-          <span className="flex flex-col">
-            <span className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-              {SITE_CONFIG.companyName}
+
+          <span className="flex flex-col leading-tight">
+            <span className="text-lg font-extrabold tracking-tight text-white">
+              <span>Truck</span>
+              <span className="text-orange-500">Saathi</span>
             </span>
-            <span className="hidden text-xs font-medium text-slate-500 sm:block">
-              {SITE_CONFIG.tagline}
+            <span className="mt-1 text-[9px] font-semibold tracking-[0.12em] text-slate-400">
+              PAN-INDIA LOGISTICS PLATFORM
             </span>
           </span>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Section navigation">
-          {NAV_LINKS.map((link) => (
+        {/* Navigation */}
+        <nav
+          className="hidden items-center gap-6 lg:flex"
+          aria-label="Main navigation"
+        >
+          {NAV_LINKS.map((link, index) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+              className={`relative py-2 text-[13px] font-semibold transition-colors hover:text-orange-400 ${
+                index === 0
+                  ? 'text-orange-400 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-orange-500'
+                  : 'text-slate-300'
+              }`}
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <a
-          href="#booking-form"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
-        >
-          <span>Book Truck</span>
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </a>
+        {/* Authentication buttons */}
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={onAuthClick}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-500/60 px-3 py-2 text-xs font-semibold text-white transition hover:border-orange-400 hover:bg-white/5 sm:px-4 sm:text-sm"
+          >
+            <LogIn className="h-3.5 w-3.5" />
+            Login
+          </button>
+
+          <button
+            type="button"
+            onClick={onAuthClick}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-orange-500 px-3 py-2 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition hover:bg-orange-600 sm:px-4 sm:text-sm"
+          >
+            <UserPlus className="h-3.5 w-3.5" />
+            Sign Up
+            <ArrowUpRight className="hidden h-3.5 w-3.5 sm:block" />
+          </button>
+        </div>
       </div>
     </header>
   );
