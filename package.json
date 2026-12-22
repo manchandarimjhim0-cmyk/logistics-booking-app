@@ -26,7 +26,6 @@
     "sql.js": "^1.17.0"
   },
   "devDependencies": {
-    "@esbuild/win32-x64": "^0.28.2",
     "@tailwindcss/vite": "^4.1.7",
     "@vitejs/plugin-react": "^4.4.1",
     "concurrently": "^10.1.0",
